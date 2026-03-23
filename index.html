@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>הסופרפאוור שלנו | ITC</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0D9488;--pink:#BE185D;--pink-lt:#F472B6;--blue:#0077B6;--blue-lt:#7DD3FC;--dark:#0F172A;--card:#fff;--text:#1E293B;--muted:#64748B;--soft:#E2E8F0;--gold:#F59E0B;--purple:#7C3AED;--green:#16A34A}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;min-height:100%;font-family:'Heebo',sans-serif;background:linear-gradient(160deg,#FFF7ED 0%,#FDF2F8 40%,#EFF6FF 100%);color:var(--text);overflow-x:hidden}
+.app{max-width:540px;margin:0 auto;padding:24px 20px 100px}
+.sc{display:none;animation:fadeIn .5s ease}.sc.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--soft);padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:14px}
+.badge.p{color:var(--pink)}.badge.t{color:var(--teal)}.badge.g{color:var(--gold)}.badge.b{color:var(--blue)}
+h1{font-size:clamp(28px,7vw,36px);font-weight:900;line-height:1.25;margin-bottom:10px}
+h1 .t{color:var(--teal)}h1 .p{color:var(--pink)}
+h2{font-size:24px;font-weight:800;line-height:1.3;margin-bottom:8px}
+h2 .t{color:var(--teal)}h2 .p{color:var(--pink)}
+.sub{font-size:17px;color:var(--muted);line-height:1.8}
+.crd{background:var(--card);border:1.5px solid var(--soft);border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.crd-t{font-size:14px;font-weight:700;margin-bottom:10px}
+.crd-t.p{color:var(--pink)}.crd-t.t{color:var(--teal)}.crd-t.g{color:var(--gold)}.crd-t.b{color:var(--blue)}
+.crd p{font-size:16px;line-height:1.8;color:var(--text)}
+.crd strong{color:var(--teal)}.crd em{color:var(--pink);font-style:normal;font-weight:600}
+.btn{display:block;width:100%;padding:16px;border-radius:14px;border:none;font-size:19px;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer;text-align:center;margin-top:14px}
+.btn:active{transform:scale(.96)}
+.btn-p{background:linear-gradient(135deg,var(--pink),#9D174D);color:#fff;box-shadow:0 6px 24px rgba(190,24,93,.2)}
+.btn-t{background:linear-gradient(135deg,var(--teal),#0F766E);color:#fff;box-shadow:0 6px 24px rgba(13,148,136,.2)}
+.btn-g{background:var(--gold);color:var(--dark);box-shadow:0 6px 24px rgba(245,158,11,.2)}
+.btn-ghost{background:transparent;color:var(--muted);border:1.5px solid var(--soft)}
+.center{text-align:center}
+
+.w-ico{font-size:80px;animation:hf 3s ease-in-out infinite}
+@keyframes hf{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+
+/* Why grid */
+.why-grid{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.why-item{display:flex;gap:12px;align-items:flex-start}
+.why-ico{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.why-ico.t{background:rgba(13,148,136,.08)}.why-ico.p{background:rgba(190,24,93,.06)}.why-ico.g{background:rgba(245,158,11,.08)}
+.why-txt{flex:1}
+.why-txt b{font-size:16px;color:var(--text);display:block;margin-bottom:2px}
+.why-txt span{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* Counter */
+.counter{display:flex;align-items:center;justify-content:center;gap:16px;margin:18px 0}
+.counter-btn{width:48px;height:48px;border-radius:14px;border:2px solid var(--soft);background:var(--card);font-size:24px;font-weight:800;cursor:pointer;color:var(--text);display:flex;align-items:center;justify-content:center}
+.counter-btn:active{transform:scale(.95)}
+.counter-num{font-size:48px;font-weight:900;color:var(--pink);min-width:60px;text-align:center}
+
+/* Names */
+.names-list{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.name-row{display:flex;align-items:center;gap:10px}
+.name-num{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff;flex-shrink:0}
+.name-input{flex:1;padding:12px 16px;border:2px solid var(--soft);border-radius:12px;font-size:17px;font-family:'Heebo',sans-serif;color:var(--text);text-align:right;direction:rtl;background:var(--card)}
+.name-input:focus{outline:none;border-color:var(--teal)}
+.name-input::placeholder{color:#CBD5E1}
+
+/* Assign */
+.assign-who{text-align:center;margin-bottom:16px;padding:16px;background:var(--card);border:1.5px solid var(--soft);border-radius:16px}
+.assign-for{font-size:16px;color:var(--muted)}
+.assign-name{font-size:28px;font-weight:900;color:var(--pink)}
+.assign-from{font-size:15px;color:var(--muted);margin-top:4px}
+.assign-from strong{color:var(--teal)}
+.assign-q{font-size:16px;color:var(--pink);font-weight:600;font-style:italic;margin-top:8px}
+
+.powers-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.power{background:var(--card);border:2px solid var(--soft);border-radius:14px;padding:14px 12px;cursor:pointer;text-align:center;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.power:active{transform:scale(.97)}
+.power.sel{border-color:var(--teal);background:#F0FDFA;box-shadow:0 4px 16px rgba(13,148,136,.1)}
+.power-ico{font-size:32px;display:block;margin-bottom:4px}
+.power-name{font-size:15px;font-weight:700;color:var(--text)}
+.power.sel .power-name{color:var(--teal)}
+.custom-power{display:flex;gap:8px;margin-bottom:12px}
+.cp-emoji{width:48px;padding:10px;border:2px solid var(--soft);border-radius:12px;font-size:20px;text-align:center;background:var(--card);font-family:'Heebo',sans-serif}
+.cp-emoji:focus{outline:none;border-color:var(--pink)}
+.cp-text{flex:1;padding:10px 14px;border:2px solid var(--soft);border-radius:12px;font-size:16px;font-family:'Heebo',sans-serif;color:var(--text);text-align:right;direction:rtl;background:var(--card)}
+.cp-text:focus{outline:none;border-color:var(--pink)}
+.cp-text::placeholder{color:#CBD5E1}
+
+.inp{width:100%;padding:12px 16px;border:2px solid var(--soft);border-radius:12px;font-size:16px;font-family:'Heebo',sans-serif;color:var(--text);text-align:right;direction:rtl;background:var(--card);margin-bottom:10px}
+.inp:focus{outline:none;border-color:var(--gold)}
+.inp::placeholder{color:#CBD5E1}
+.field-lbl{font-size:13px;font-weight:700;margin-bottom:6px}
+.field-lbl.g{color:var(--gold)}.field-lbl.p{color:var(--pink)}.field-lbl.t{color:var(--teal)}.field-lbl.b{color:var(--blue)}
+
+/* Mission card */
+.mission{background:linear-gradient(135deg,#CCFBF1,#F0FDFA);border:1.5px solid rgba(13,148,136,.15);border-radius:14px;padding:16px;margin-bottom:10px}
+.mission.p{background:linear-gradient(135deg,#FCE7F3,#FDF2F8);border-color:rgba(190,24,93,.1)}
+.mission.b{background:linear-gradient(135deg,#DBEAFE,#EFF6FF);border-color:rgba(0,119,182,.1)}
+.mission-t{font-size:14px;font-weight:700;margin-bottom:6px}
+.mission-t.t{color:var(--teal)}.mission-t.p{color:var(--pink)}.mission-t.b{color:var(--blue)}
+.mission p{font-size:15px;line-height:1.7;color:var(--text)}
+.mission strong{color:var(--teal)}.mission em{color:var(--pink);font-style:normal;font-weight:600}
+
+/* Hero cards */
+.hero-cards{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+.hero-card{border-radius:18px;padding:22px 20px;position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.07)}
+.hero-card:nth-child(6n+1){background:linear-gradient(135deg,#CCFBF1,#F0FDFA)}
+.hero-card:nth-child(6n+2){background:linear-gradient(135deg,#FCE7F3,#FDF2F8)}
+.hero-card:nth-child(6n+3){background:linear-gradient(135deg,#DBEAFE,#EFF6FF)}
+.hero-card:nth-child(6n+4){background:linear-gradient(135deg,#FEF3C7,#FFFBEB)}
+.hero-card:nth-child(6n+5){background:linear-gradient(135deg,#EDE9FE,#F5F3FF)}
+.hero-card:nth-child(6n+6){background:linear-gradient(135deg,#D1FAE5,#ECFDF5)}
+.hc-top{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.hc-ico{font-size:40px}
+.hc-name{font-size:22px;font-weight:800;color:var(--text)}
+.hc-power{font-size:18px;font-weight:700;color:var(--teal);margin-bottom:4px}
+.hc-motto{font-size:16px;font-style:italic;color:var(--muted);line-height:1.5}
+.hc-mission{font-size:15px;color:var(--pink);margin-top:6px;padding-top:6px;border-top:1px solid rgba(0,0,0,.06);line-height:1.5}
+.hc-by{font-size:13px;color:var(--blue);margin-top:6px;font-weight:600}
+
+/* Oath */
+.oath{background:linear-gradient(145deg,var(--dark),#1a1040);border-radius:18px;padding:24px 22px;margin:18px 0;text-align:center;position:relative;overflow:hidden}
+.oath::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 50%,rgba(13,148,136,.1),transparent 55%),radial-gradient(circle at 70% 50%,rgba(190,24,93,.08),transparent 55%)}
+.oath-title{position:relative;font-size:18px;font-weight:800;color:var(--gold);margin-bottom:12px}
+.oath-text{position:relative;font-size:17px;font-weight:600;color:#fff;line-height:1.8}
+.oath-text .ht{color:#2DD4BF}.oath-text .hp{color:var(--pink-lt)}.oath-text .hg{color:var(--gold)}
+
+.parent-tip{background:rgba(190,24,93,.04);border:1px solid rgba(190,24,93,.1);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.pt-title{font-size:14px;font-weight:700;color:var(--pink);margin-bottom:8px}
+.pt-list{display:flex;flex-direction:column;gap:6px}
+.pt-item{font-size:15px;color:var(--text);line-height:1.6;padding-right:16px;position:relative}
+.pt-item::before{content:'•';position:absolute;right:0;color:var(--pink)}
+
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.act{padding:12px 22px;border-radius:12px;font-size:16px;font-weight:600;font-family:'Heebo',sans-serif;cursor:pointer;border:1.5px solid var(--soft);background:var(--card);color:var(--text)}
+.act:active{transform:scale(.96)}
+.act.share{background:var(--teal);color:#fff;border-color:var(--teal)}
+.footer{text-align:center;margin-top:24px;font-size:14px;color:var(--muted);line-height:1.8}
+.footer a{color:var(--teal);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ═══ S0: WELCOME ═══ -->
+<div class="sc on" id="s0">
+  <div class="center">
+    <div class="w-ico">🦸</div>
+    <h1><span class="t">הסופרפאוור</span> <span class="p">שלנו</span></h1>
+    <p class="sub">כל בן משפחה מקבל כוח-על — אבל מישהו אחר בוחר לו אותו. כי הכוח שלך נראה הכי ברור למי שאוהב אותך.</p>
+  </div>
+
+  <div class="crd" style="margin-top:18px">
+    <div class="crd-t g">⭐ למה זה עובד?</div>
+    <div class="why-grid">
+      <div class="why-item"><div class="why-ico t">🪞</div><div class="why-txt"><b>ראייה דרך עיני האחר</b><span>כשמישהו אחר אומר לך שאתה "סופר-מרגיע" — זה חזק פי כמה מלהגיד את זה לעצמך. <strong>הכוח שלך מתגלה דרך מי שאוהב אותך.</strong></span></div></div>
+      <div class="why-item"><div class="why-ico p">🧠</div><div class="why-txt"><b>מעבר מ"חסר" ל"יש"</b><span>בחירום, המוח מתמקד במה שחסר. כוח-על מפנה את תשומת הלב <em>למשאבים שכבר קיימים</em> במשפחה.</span></div></div>
+      <div class="why-item"><div class="why-ico g">🎯</div><div class="why-txt"><b>כוח-על = תפקיד = שליטה</b><span>כשיש לך "כוח-על" — יש לך תפקיד. ותפקיד מחזיר תחושת שליטה — אחד הצרכים הכי חזקים בשעת חירום.</span></div></div>
+    </div>
+  </div>
+
+  <div class="crd">
+    <div class="crd-t p">💥 מה נעשה כאן?</div>
+    <p><strong>1.</strong> נרשום את שמות בני המשפחה<br>
+    <strong>2.</strong> כל אחד בוחר כוח-על <em>למישהו אחר</em> + מוטו + משימה<br>
+    <strong>3.</strong> נבנה צוות גיבורי-על עם שבועה משפחתית<br>
+    <strong>4.</strong> ניצור כרטיסי גיבורים — לשלוף כשמישהו צריך חיזוק</p>
+  </div>
+
+  <button class="btn btn-p" onclick="go(1)">💥 מי בצוות?</button>
+</div>
+
+<!-- ═══ S1: SETUP ═══ -->
+<div class="sc" id="s1">
+  <div class="badge t">שלב 1 מתוך 4</div>
+  <h2 class="center">כמה <span class="t">גיבורים</span> <span class="p">בצוות?</span></h2>
+  <div class="counter">
+    <button class="counter-btn" onclick="changeCount(-1)">−</button>
+    <div class="counter-num" id="countNum">3</div>
+    <button class="counter-btn" onclick="changeCount(1)">+</button>
+  </div>
+  <div class="names-list" id="namesList"></div>
+  <button class="btn btn-p" onclick="startAssign()">◀ מתחילים לבחור כוחות</button>
+  <button class="btn btn-ghost" onclick="go(0)" style="margin-top:8px">◀ חזרה</button>
+</div>
+
+<!-- ═══ S2: ASSIGN ═══ -->
+<div class="sc" id="s2">
+  <div class="badge p" id="assignBadge">שלב 2</div>
+  <h2>בחירת <span class="t">כוח-על</span></h2>
+
+  <div class="assign-who">
+    <div class="assign-for">הכוח-על של:</div>
+    <div class="assign-name" id="assignName"></div>
+    <div class="assign-from">נבחר על ידי: <strong id="assignBy"></strong></div>
+    <div class="assign-q">"מה הכוח הכי ברור שאתה רואה בו/בה?"</div>
+  </div>
+
+  <div class="powers-grid" id="powersGrid"></div>
+
+  <div style="font-size:15px;color:var(--muted);text-align:center;margin-bottom:8px">או כוח מקורי:</div>
+  <div class="custom-power">
+    <input class="cp-emoji" id="cpEmoji" placeholder="💫" maxlength="2">
+    <input class="cp-text" id="cpText" placeholder="כוח-על מקורי...">
+  </div>
+
+  <div class="field-lbl g">✨ מוטו — משפט אחד שמסכם את הכוח:</div>
+  <input class="inp" id="mottoInput" placeholder='"תמיד מרגיעה את כולם כשהכי קשה"'>
+
+  <div class="field-lbl b">🎯 משימת הגיבור — מה הכוח הזה עושה בממ"ד?</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:8px">לא רק תואר — פעולה ממשית שהגיבור/ה עושה</p>
+  <input class="inp" id="missionInput" placeholder='לדוגמה: "כשמישהו מפחד — מחבקת אותו"'>
+
+  <button class="btn btn-t" id="assignBtn" onclick="saveAssign()">◀ הבא</button>
+  <button class="btn btn-ghost" onclick="go(1)" style="margin-top:8px">◀ חזרה</button>
+</div>
+
+<!-- ═══ S3: OATH ═══ -->
+<div class="sc" id="s3">
+  <div class="badge g">שלב 3 מתוך 4</div>
+  <h2>⚡ <span class="p">שבועת</span> <span class="t">הצוות</span></h2>
+  <p class="sub" style="margin-bottom:16px">כל צוות גיבורי-על צריך שבועה. קראו אותה ביחד — בקול, כמו נשבעים באמת:</p>
+
+  <div class="oath">
+    <div class="oath-title">⚡ שבועת גיבורי-העל</div>
+    <div class="oath-text">
+      "אנחנו <span class="hg">צוות.</span><br>
+      לכל אחד מאיתנו יש <span class="ht">כוח-על.</span><br>
+      כשמישהו מפחד — <span class="hp">הכוחות שלנו מתעוררים.</span><br>
+      אנחנו <span class="ht">שומרים</span> אחד על השני.<br>
+      אנחנו <span class="hp">לא נותנים</span> לפחד לנצח.<br>
+      כי ביחד — <span class="hg">אנחנו חזקים יותר מכל אזעקה.</span>"
+    </div>
+  </div>
+
+  <div class="crd">
+    <div class="crd-t t">🔑 איך "מפעילים" כוח-על?</div>
+    <p>כשמישהו במשפחה מפחד, עצוב, או כועס — <strong>קוראים לגיבור/ה:</strong></p>
+    <p style="margin-top:8px">"<em>יואב! הגיע הזמן להפעיל סופר-חיבוק!</em>"</p>
+    <p style="margin-top:8px">הגיבור/ה עושה את <strong>המשימה שלו</strong> — וכולם רואים שהכוח עובד. <em>ככל שמשתמשים יותר — הכוח מתחזק.</em></p>
+  </div>
+
+  <div class="parent-tip">
+    <div class="pt-title">👩‍👧‍👦 דגשים להורים</div>
+    <div class="pt-list">
+      <div class="pt-item"><strong>הילדים בוחרים לכם כוח — תנו להם.</strong> כשילד אומר "אבא — סופר-מצחיק" — אל תתקנו. זה מה שהוא רואה.</div>
+      <div class="pt-item"><strong>השתמשו בכוחות בזמן אמת.</strong> "מי יכול להפעיל סופר-הרגעה?" — ההפעלה הזו מחזירה שליטה ותפקוד.</div>
+      <div class="pt-item"><strong>גם ילדים קטנים מקבלים כוח.</strong> ילד בן 3 עם "סופר-חיוך" — כשהוא מחייך, כולם מרגישים טוב. זה כוח אמיתי.</div>
+      <div class="pt-item"><strong>הכוח-על הוא לא רק משחק</strong> — הוא מזהה משאבים אמיתיים במשפחה ונותן להם שם ותפקיד.</div>
+    </div>
+  </div>
+
+  <button class="btn btn-g" onclick="go(4)">🦸 ◀ ליצור את כרטיסי הגיבורים!</button>
+  <button class="btn btn-ghost" onclick="go(2)" style="margin-top:8px">◀ חזרה</button>
+</div>
+
+<!-- ═══ S4: TEAM ═══ -->
+<div class="sc" id="s4">
+  <div class="badge g">שלב 4 מתוך 4</div>
+  <h2 class="center"><span class="t">צוות</span> <span class="p">גיבורי-העל</span> 🦸</h2>
+  <p class="sub center" style="margin-bottom:16px">כל אחד עם הכוח שמישהו אחר רואה בו — ומשימה ממשית</p>
+
+  <div class="hero-cards" id="heroCards"></div>
+
+  <div class="crd">
+    <div class="crd-t t">✅ מה עכשיו?</div>
+    <p><strong>1.</strong> שמרו את הכרטיסים בטלפון<br>
+    <strong>2.</strong> לפני כל כניסה לממ"ד — "צוות, מוכנים?"<br>
+    <strong>3.</strong> כשמישהו מתקשה — קראו לגיבור/ה המתאים/ה<br>
+    <strong>4.</strong> אחרי אזעקה — "מי הפעיל כוח-על? איך הרגשת?"</p>
+  </div>
+
+  <div class="acts">
+    <button class="act share" onclick="shareTeam()">📲 שמירה ושיתוף</button>
+    <button class="act" onclick="go(1)">✏️ עריכה</button>
+    <button class="act" onclick="resetAll()">🔄 צוות חדש</button>
+  </div>
+  <div class="footer"><a href="tel:*5486">*5486</a> — המרכז לחוסן ארצי<br>Israel Trauma Coalition</div>
+</div>
+
+</div>
+
+<script>
+var memberCount=3,members=[],assignments=[],currentAssign=0;
+var colors=['#0D9488','#BE185D','#0077B6','#F59E0B','#7C3AED','#16A34A','#EF4444','#0F766E'];
+var defaultPowers=[
+  {ico:'🛡️',name:'סופר-מגן/ה'},{ico:'😌',name:'סופר-מרגיע/ה'},{ico:'😂',name:'סופר-מצחיק/ה'},
+  {ico:'🤗',name:'סופר-חובק/ת'},{ico:'🧠',name:'סופר-חכם/ה'},{ico:'💪',name:'סופר-חזק/ה'},
+  {ico:'🎵',name:'סופר-שר/ה'},{ico:'🍳',name:'סופר-מבשל/ת'},{ico:'❤️',name:'סופר-אוהב/ת'},
+  {ico:'🌟',name:'סופר-מעודד/ת'},{ico:'🧸',name:'סופר-מנחם/ת'},{ico:'⚡',name:'סופר-אנרגיה'}
+];
+
+function go(n){document.querySelectorAll('.sc').forEach(function(s){s.classList.remove('on')});document.getElementById('s'+n).classList.add('on');window.scrollTo(0,0);if(n===4)buildTeam()}
+function changeCount(d){memberCount=Math.max(2,Math.min(8,memberCount+d));document.getElementById('countNum').textContent=memberCount;buildNames()}
+function buildNames(){var l=document.getElementById('namesList');l.innerHTML='';for(var i=0;i<memberCount;i++){l.innerHTML+='<div class="name-row"><div class="name-num" style="background:'+colors[i%colors.length]+'">'+(i+1)+'</div><input class="name-input" id="name'+i+'" placeholder="שם '+(i+1)+'"></div>'}}
+buildNames();
+
+function startAssign(){members=[];for(var i=0;i<memberCount;i++){var n=document.getElementById('name'+i).value.trim();members.push(n||'בן משפחה '+(i+1))}assignments=members.map(function(){return{power:'',powerIco:'',motto:'',mission:'',by:''}});currentAssign=0;showAssign()}
+function showAssign(){if(currentAssign>=members.length){go(3);return}var fi=currentAssign,bi=(currentAssign+1)%members.length;document.getElementById('assignName').textContent=members[fi];document.getElementById('assignBy').textContent=members[bi];document.getElementById('assignBadge').textContent='גיבור/ה '+(currentAssign+1)+' מתוך '+members.length;assignments[fi].by=members[bi];var g=document.getElementById('powersGrid');g.innerHTML='';defaultPowers.forEach(function(p){g.innerHTML+='<div class="power" onclick="pickPower(this,\''+p.ico+'\',\''+p.name+'\')"><span class="power-ico">'+p.ico+'</span><span class="power-name">'+p.name+'</span></div>'});document.getElementById('cpEmoji').value='';document.getElementById('cpText').value='';document.getElementById('mottoInput').value='';document.getElementById('missionInput').value='';document.getElementById('assignBtn').textContent=currentAssign<members.length-1?'◀ הבא':'🦸 לשבועת הצוות!';go(2)}
+function pickPower(el,ico,name){document.querySelectorAll('.power').forEach(function(p){p.classList.remove('sel')});el.classList.add('sel');assignments[currentAssign].power=name;assignments[currentAssign].powerIco=ico;document.getElementById('cpEmoji').value='';document.getElementById('cpText').value=''}
+function saveAssign(){var cp=document.getElementById('cpText').value.trim();if(cp){assignments[currentAssign].power=cp;assignments[currentAssign].powerIco=document.getElementById('cpEmoji').value.trim()||'💫'}if(!assignments[currentAssign].power){assignments[currentAssign].power='סופר-מיוחד/ת';assignments[currentAssign].powerIco='⭐'}assignments[currentAssign].motto=document.getElementById('mottoInput').value.trim();assignments[currentAssign].mission=document.getElementById('missionInput').value.trim();currentAssign++;showAssign()}
+
+function buildTeam(){var c=document.getElementById('heroCards');c.innerHTML='';members.forEach(function(name,i){var a=assignments[i];c.innerHTML+='<div class="hero-card"><div class="hc-top"><div class="hc-ico">'+a.powerIco+'</div><div class="hc-name">'+escH(name)+'</div></div><div class="hc-power">'+escH(a.power)+'</div>'+(a.motto?'<div class="hc-motto">"'+escH(a.motto)+'"</div>':'')+(a.mission?'<div class="hc-mission">🎯 משימה: '+escH(a.mission)+'</div>':'')+'<div class="hc-by">נבחר על ידי: '+escH(a.by)+'</div></div>'})}
+
+function shareTeam(){var t='\uFEFF\uD83E\uDDB8 צוות גיבורי-העל שלנו!\nIsrael Trauma Coalition\n\n';members.forEach(function(n,i){var a=assignments[i];t+=a.powerIco+' '+n+' — '+a.power+'\n';if(a.motto)t+='   "'+a.motto+'"\n';if(a.mission)t+='   \uD83C\uDFAF משימה: '+a.mission+'\n';t+='   (נבחר ע"י '+a.by+')\n\n'});t+='\u26A1 שבועת הצוות:\n"אנחנו צוות. לכל אחד מאיתנו יש כוח-על.\nכשמישהו מפחד — הכוחות שלנו מתעוררים.\nביחד — אנחנו חזקים יותר מכל אזעקה."\n\n\uD83D\uDCDE *5486 | israeltraumacoalition.org';if(navigator.share){navigator.share({title:'\uD83E\uDDB8 הסופרפאוור שלנו',text:t}).catch(function(){dl(t)})}else dl(t)}
+function dl(t){var b=new Blob([t],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='סופרפאוור_שלנו.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u)}
+function resetAll(){memberCount=3;members=[];assignments=[];currentAssign=0;document.getElementById('countNum').textContent=3;buildNames();go(0)}
+function escH(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+</script>
+</body>
+</html>
